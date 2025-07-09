@@ -14,9 +14,11 @@ import {
 } from "lucide-react";
 import { VoiceAvatar } from "@/components/VoiceAvatar";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export const Home: React.FC = () => {
   const { toast } = useToast();
+  const { language, t } = useLanguage();
   const [currentTime, setCurrentTime] = useState(new Date());
   const [isListening, setIsListening] = useState(false);
 
@@ -71,11 +73,11 @@ export const Home: React.FC = () => {
       {/* Voice Avatar Section */}
       <div className="text-center py-8">
         <VoiceAvatar isListening={isListening} />
-        <h2 className="text-2xl font-bold mt-4 mb-2 font-devanagari">
-          आज मैं कैसे मदद करूं? 🙏
+        <h2 className={`text-2xl font-bold mt-4 mb-2 ${language === 'hi' ? 'font-devanagari' : ''}`}>
+          {t('home.greeting')}
         </h2>
-        <p className="text-muted-foreground mb-6 font-devanagari">
-          अपनी आवाज़ में पूछिए या टाइप करें
+        <p className={`text-muted-foreground mb-6 ${language === 'hi' ? 'font-devanagari' : ''}`}>
+          {t('home.voicePrompt')}
         </p>
         <Button 
           onClick={handleVoiceActivation}
@@ -83,7 +85,9 @@ export const Home: React.FC = () => {
           size="lg"
         >
           <Mic className="mr-2 h-5 w-5" />
-          {isListening ? "सुन रहे हैं..." : "आवाज़ से पूछें"}
+          <span className={language === 'hi' ? 'font-devanagari' : ''}>
+            {isListening ? t('home.listening') : t('home.askVoice')}
+          </span>
         </Button>
       </div>
 

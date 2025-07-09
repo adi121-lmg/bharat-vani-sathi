@@ -1,42 +1,104 @@
-import React from "react";
-import { Bell, User, Settings } from "lucide-react";
+import React, { useState } from "react";
+import { Bell, User, Settings, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { SettingsDialog } from "./SettingsDialog";
+import { useLocation } from "react-router-dom";
 
 export const Header: React.FC = () => {
-  const user = { name: "Aditya", language: "Hindi" }; // Mock user data
+  const { language, t } = useLanguage();
+  const location = useLocation();
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<'notifications' | 'language' | 'privacy' | 'help'>('notifications');
+  
+  const user = { name: "आदित्य", nameEn: "Aditya", language: "Hindi" };
+
+  const openSettings = (tab: 'notifications' | 'language' | 'privacy' | 'help' = 'notifications') => {
+    setSettingsTab(tab);
+    setSettingsOpen(true);
+  };
+
+  const getGreeting = () => {
+    if (language === 'hi') {
+      return `👋 नमस्ते ${user.name}!`;
+    } else {
+      return `👋 Hello ${user.nameEn}!`;
+    }
+  };
 
   return (
-    <header className="bg-background/95 backdrop-blur-md border-b border-border sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-3">
-        <div className="flex items-center justify-between">
-          {/* Logo and Greeting */}
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center">
-              <span className="text-primary-foreground font-bold text-lg">न</span>
+    <>
+      <header className="bg-background/95 backdrop-blur-md border-b border-border sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
+            {/* Logo and Greeting */}
+            <div className="flex items-center space-x-3">
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-primary-glow flex items-center justify-center">
+                <span className="text-primary-foreground font-bold text-lg">न</span>
+              </div>
+              <div>
+                <h1 className={`text-lg font-bold nava-gradient-text ${language === 'hi' ? 'font-devanagari' : ''}`}>
+                  NAVA
+                </h1>
+                <p className={`text-xs text-muted-foreground ${language === 'hi' ? 'font-devanagari' : ''}`}>
+                  {getGreeting()}
+                </p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-lg font-bold nava-gradient-text font-devanagari">NAVA</h1>
-              <p className="text-xs text-muted-foreground font-devanagari">
-                👋 नमस्ते {user.name}!
-              </p>
-            </div>
-          </div>
 
-          {/* Action Buttons */}
-          <div className="flex items-center space-x-2">
-            <Button variant="ghost" size="icon" className="relative">
-              <Bell className="h-5 w-5" />
-              <span className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full"></span>
-            </Button>
-            <Button variant="ghost" size="icon">
-              <Settings className="h-5 w-5" />
-            </Button>
-            <Button variant="ghost" size="icon">
-              <User className="h-5 w-5" />
-            </Button>
+            {/* Action Buttons */}
+            <div className="flex items-center space-x-2">
+              {/* Language Toggle */}
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={() => openSettings('language')}
+                className="relative"
+              >
+                <Languages className="h-5 w-5" />
+                <Badge 
+                  variant="secondary" 
+                  className="absolute -top-1 -right-1 text-xs px-1 py-0 h-4 min-w-4"
+                >
+                  {language.toUpperCase()}
+                </Badge>
+              </Button>
+
+              {/* Notifications */}
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                className="relative"
+                onClick={() => openSettings('notifications')}
+              >
+                <Bell className="h-5 w-5" />
+                <span className="absolute -top-1 -right-1 w-3 h-3 bg-destructive rounded-full animate-pulse"></span>
+              </Button>
+
+              {/* Settings */}
+              <Button 
+                variant="ghost" 
+                size="icon"
+                onClick={() => openSettings('notifications')}
+              >
+                <Settings className="h-5 w-5" />
+              </Button>
+
+              {/* Profile */}
+              <Button variant="ghost" size="icon">
+                <User className="h-5 w-5" />
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+
+      <SettingsDialog 
+        open={settingsOpen} 
+        onOpenChange={setSettingsOpen}
+        activeTab={settingsTab}
+      />
+    </>
   );
 };

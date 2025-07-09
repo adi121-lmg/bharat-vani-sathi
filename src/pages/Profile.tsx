@@ -21,10 +21,15 @@ import {
   Shield
 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { SettingsDialog } from "@/components/SettingsDialog";
 
 export const Profile: React.FC = () => {
   const { toast } = useToast();
+  const { language, t } = useLanguage();
   const [isEditing, setIsEditing] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsTab, setSettingsTab] = useState<'notifications' | 'language' | 'privacy' | 'help'>('notifications');
   const [profile, setProfile] = useState({
     name: 'आदित्य शर्मा',
     email: 'aditya.sharma@email.com',
@@ -38,16 +43,21 @@ export const Profile: React.FC = () => {
   const handleSave = () => {
     setIsEditing(false);
     toast({
-      title: "✅ प्रोफाइल अपडेट हो गई",
-      description: "आपकी जानकारी सफलतापूर्वक सेव हो गई है",
+      title: t('toast.profileUpdated'),
+      description: t('toast.profileUpdatedDesc'),
     });
   };
 
   const handleLogout = () => {
     toast({
-      title: "👋 लॉगआउट हो गए",
-      description: "धन्यवाद, NAVA का उपयोग करने के लिए",
+      title: t('toast.logout'),
+      description: t('toast.logoutDesc'),
     });
+  };
+
+  const openSettings = (tab: 'notifications' | 'language' | 'privacy' | 'help') => {
+    setSettingsTab(tab);
+    setSettingsOpen(true);
   };
 
   const recentQueries = [
@@ -66,11 +76,11 @@ export const Profile: React.FC = () => {
     <div className="container mx-auto px-4 py-6">
       {/* Header */}
       <div className="text-center mb-6">
-        <h1 className="text-3xl font-bold nava-gradient-text font-devanagari mb-2">
-          मेरी प्रोफाइल 👤
+        <h1 className={`text-3xl font-bold nava-gradient-text mb-2 ${language === 'hi' ? 'font-devanagari' : ''}`}>
+          {t('profile.title')}
         </h1>
-        <p className="text-muted-foreground font-devanagari">
-          आपकी व्यक्तिगत जानकारी और सेटिंग्स
+        <p className={`text-muted-foreground ${language === 'hi' ? 'font-devanagari' : ''}`}>
+          {t('profile.subtitle')}
         </p>
       </div>
 
@@ -110,7 +120,9 @@ export const Profile: React.FC = () => {
               variant={isEditing ? "default" : "outline"}
             >
               <Edit className="h-4 w-4 mr-2" />
-              {isEditing ? 'सेव करें' : 'एडिट करें'}
+              <span className={language === 'hi' ? 'font-devanagari' : ''}>
+                {isEditing ? t('common.save') : t('common.edit')}
+              </span>
             </Button>
           </div>
         </CardHeader>
@@ -248,17 +260,29 @@ export const Profile: React.FC = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Button variant="outline" className="w-full justify-start font-devanagari">
+            <Button 
+              variant="outline" 
+              className={`w-full justify-start ${language === 'hi' ? 'font-devanagari' : ''}`}
+              onClick={() => openSettings('notifications')}
+            >
               <Bell className="h-4 w-4 mr-2" />
-              नोटिफिकेशन सेटिंग्स
+              {t('settings.notifications')}
             </Button>
-            <Button variant="outline" className="w-full justify-start font-devanagari">
+            <Button 
+              variant="outline" 
+              className={`w-full justify-start ${language === 'hi' ? 'font-devanagari' : ''}`}
+              onClick={() => openSettings('language')}
+            >
               <Languages className="h-4 w-4 mr-2" />
-              भाषा बदलें
+              {t('settings.language')}
             </Button>
-            <Button variant="outline" className="w-full justify-start font-devanagari">
+            <Button 
+              variant="outline" 
+              className={`w-full justify-start ${language === 'hi' ? 'font-devanagari' : ''}`}
+              onClick={() => openSettings('privacy')}
+            >
               <Shield className="h-4 w-4 mr-2" />
-              प्राइवेसी सेटिंग्स
+              {t('settings.privacy')}
             </Button>
           </CardContent>
         </Card>
@@ -272,21 +296,29 @@ export const Profile: React.FC = () => {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-3">
-            <Button variant="outline" className="w-full justify-start font-devanagari">
+            <Button 
+              variant="outline" 
+              className={`w-full justify-start ${language === 'hi' ? 'font-devanagari' : ''}`}
+              onClick={() => openSettings('help')}
+            >
               <Mail className="h-4 w-4 mr-2" />
-              हमसे संपर्क करें
+              {t('settings.contact')}
             </Button>
-            <Button variant="outline" className="w-full justify-start font-devanagari">
+            <Button 
+              variant="outline" 
+              className={`w-full justify-start ${language === 'hi' ? 'font-devanagari' : ''}`}
+              onClick={() => openSettings('help')}
+            >
               <Shield className="h-4 w-4 mr-2" />
-              सहायता केंद्र
+              {t('settings.help')}
             </Button>
             <Button 
               variant="destructive" 
-              className="w-full justify-start font-devanagari"
+              className={`w-full justify-start ${language === 'hi' ? 'font-devanagari' : ''}`}
               onClick={handleLogout}
             >
               <LogOut className="h-4 w-4 mr-2" />
-              लॉगआउट
+              {t('profile.logout')}
             </Button>
           </CardContent>
         </Card>
@@ -306,6 +338,12 @@ export const Profile: React.FC = () => {
           </div>
         </CardContent>
       </Card>
+
+      <SettingsDialog 
+        open={settingsOpen} 
+        onOpenChange={setSettingsOpen}
+        activeTab={settingsTab}
+      />
     </div>
   );
 };
