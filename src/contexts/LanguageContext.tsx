@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-type Language = 'hi' | 'en';
+type Language = 'hi' | 'en' | 'ta' | 'te' | 'bn' | 'gu' | 'kn' | 'ml' | 'mr' | 'or' | 'pa' | 'as' | 'ur';
 
 interface LanguageContextType {
   language: Language;
@@ -65,7 +65,22 @@ const translations = {
     'toast.languageChanged': '🌐 भाषा बदल गई',
     'toast.languageChangedDesc': 'इंटरफेस अब {} में दिखाई देगा',
     'toast.logout': '👋 लॉगआउट हो गए',
-    'toast.logoutDesc': 'धन्यवाद, NAVA का उपयोग करने के लिए'
+    'toast.logoutDesc': 'धन्यवाद, NAVA का उपयोग करने के लिए',
+    
+    // Language Names
+    'lang.hi': 'हिंदी',
+    'lang.en': 'English',
+    'lang.ta': 'தமிழ்',
+    'lang.te': 'తెలుగు',
+    'lang.bn': 'বাংলা',
+    'lang.gu': 'ગુજરાતી',
+    'lang.kn': 'ಕನ್ನಡ',
+    'lang.ml': 'മലയാളം',
+    'lang.mr': 'मराठी',
+    'lang.or': 'ଓଡ଼ିଆ',
+    'lang.pa': 'ਪੰਜਾਬੀ',
+    'lang.as': 'অসমীয়া',
+    'lang.ur': 'اردو'
   },
   en: {
     // Navigation
@@ -123,7 +138,166 @@ const translations = {
     'toast.languageChanged': '🌐 Language Changed',
     'toast.languageChangedDesc': 'Interface will now appear in {}',
     'toast.logout': '👋 Logged Out',
-    'toast.logoutDesc': 'Thank you for using NAVA'
+    'toast.logoutDesc': 'Thank you for using NAVA',
+    
+    // Language Names  
+    'lang.hi': 'Hindi',
+    'lang.en': 'English',
+    'lang.ta': 'Tamil',
+    'lang.te': 'Telugu',
+    'lang.bn': 'Bengali',
+    'lang.gu': 'Gujarati',
+    'lang.kn': 'Kannada',
+    'lang.ml': 'Malayalam',
+    'lang.mr': 'Marathi',
+    'lang.or': 'Odia',
+    'lang.pa': 'Punjabi',
+    'lang.as': 'Assamese',
+    'lang.ur': 'Urdu'
+  },
+  // Adding basic translations for other Indian languages
+  ta: {
+    'nav.home': 'முகப்பு',
+    'nav.ask': 'கேள்',
+    'nav.jobs': 'வேலைகள்',
+    'nav.schemes': 'திட்டங்கள்',
+    'nav.govt': 'அரசு',
+    'nav.profile': 'சுயவிவரம்',
+    'home.greeting': 'இன்று நான் எப்படி உதவ முடியும்? 🙏',
+    'home.askVoice': 'குரலில் கேளுங்கள்',
+    'lang.ta': 'தமிழ்',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  te: {
+    'nav.home': 'హోమ్',
+    'nav.ask': 'అడుగు',
+    'nav.jobs': 'ఉద్యోగాలు',
+    'nav.schemes': 'పథకాలు',
+    'nav.govt': 'ప్రభుత్వం',
+    'nav.profile': 'ప్రొఫైల్',
+    'home.greeting': 'ఈరోజు నేను ఎలా సహాయం చేయగలను? 🙏',
+    'home.askVoice': 'వాయిస్‌తో అడుగండి',
+    'lang.te': 'తెలుగు',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  bn: {
+    'nav.home': 'হোম',
+    'nav.ask': 'জিজ্ঞাসা',
+    'nav.jobs': 'চাকরি',
+    'nav.schemes': 'প্রকল্প',
+    'nav.govt': 'সরকার',
+    'nav.profile': 'প্রোফাইল',
+    'home.greeting': 'আজ আমি কীভাবে সাহায্য করতে পারি? 🙏',
+    'home.askVoice': 'কণ্ঠস্বরে জিজ্ঞাসা করুন',
+    'lang.bn': 'বাংলা',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  gu: {
+    'nav.home': 'હોમ',
+    'nav.ask': 'પૂછો',
+    'nav.jobs': 'નોકરીઓ',
+    'nav.schemes': 'યોજનાઓ',
+    'nav.govt': 'સરકાર',
+    'nav.profile': 'પ્રોફાઇલ',
+    'home.greeting': 'આજે હું કેવી રીતે મદદ કરી શકું? 🙏',
+    'home.askVoice': 'અવાજ સાથે પૂછો',
+    'lang.gu': 'ગુજરાતી',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  kn: {
+    'nav.home': 'ಮನೆ',
+    'nav.ask': 'ಕೇಳಿ',
+    'nav.jobs': 'ಉದ್ಯೋಗಗಳು',
+    'nav.schemes': 'ಯೋಜನೆಗಳು',
+    'nav.govt': 'ಸರ್ಕಾರ',
+    'nav.profile': 'ಪ್ರೊಫೈಲ್',
+    'home.greeting': 'ಇಂದು ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಬಹುದು? 🙏',
+    'home.askVoice': 'ಧ್ವನಿಯೊಂದಿಗೆ ಕೇಳಿ',
+    'lang.kn': 'ಕನ್ನಡ',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  ml: {
+    'nav.home': 'ഹോം',
+    'nav.ask': 'ചോദിക്കുക',
+    'nav.jobs': 'ജോലികൾ',
+    'nav.schemes': 'പദ്ധതികൾ',
+    'nav.govt': 'സർക്കാർ',
+    'nav.profile': 'പ്രൊഫൈൽ',
+    'home.greeting': 'ഇന്ന് എനിക്ക് എങ്ങനെ സഹായിക്കാം? 🙏',
+    'home.askVoice': 'ശബ്ദത്തിൽ ചോദിക്കുക',
+    'lang.ml': 'മലയാളം',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  mr: {
+    'nav.home': 'मुख्यपृष्ठ',
+    'nav.ask': 'विचारा',
+    'nav.jobs': 'नोकऱ्या',
+    'nav.schemes': 'योजना',
+    'nav.govt': 'सरकार',
+    'nav.profile': 'प्रोफाइल',
+    'home.greeting': 'आज मी कशी मदत करू शकतो? 🙏',
+    'home.askVoice': 'आवाजाने विचारा',
+    'lang.mr': 'मराठी',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  or: {
+    'nav.home': 'ମୁଖ୍ୟପୃଷ୍ଠା',
+    'nav.ask': 'ପଚାରନ୍ତୁ',
+    'nav.jobs': 'ଚାକିରି',
+    'nav.schemes': 'ଯୋଜନା',
+    'nav.govt': 'ସରକାର',
+    'nav.profile': 'ପ୍ରୋଫାଇଲ୍',
+    'home.greeting': 'ଆଜି ମୁଁ କିପରି ସାହାଯ୍ୟ କରିପାରିବି? 🙏',
+    'home.askVoice': 'ସ୍ୱରରେ ପଚାରନ୍ତୁ',
+    'lang.or': 'ଓଡ଼ିଆ',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  pa: {
+    'nav.home': 'ਮੁੱਖ ਪੰਨਾ',
+    'nav.ask': 'ਪੁੱਛੋ',
+    'nav.jobs': 'ਨੌਕਰੀਆਂ',
+    'nav.schemes': 'ਯੋਜਨਾਵਾਂ',
+    'nav.govt': 'ਸਰਕਾਰ',
+    'nav.profile': 'ਪ੍ਰੋਫਾਈਲ',
+    'home.greeting': 'ਅੱਜ ਮੈਂ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ? 🙏',
+    'home.askVoice': 'ਆਵਾਜ਼ ਨਾਲ ਪੁੱਛੋ',
+    'lang.pa': 'ਪੰਜਾਬੀ',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  as: {
+    'nav.home': 'মূল পৃষ্ঠা',
+    'nav.ask': 'সোধক',
+    'nav.jobs': 'চাকৰি',
+    'nav.schemes': 'আঁচনি',
+    'nav.govt': 'চৰকাৰ',
+    'nav.profile': 'প্ৰফাইল',
+    'home.greeting': 'আজি মই কেনেকৈ সহায় কৰিব পাৰোঁ? 🙏',
+    'home.askVoice': 'কণ্ঠৰে সোধক',
+    'lang.as': 'অসমীয়া',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
+  },
+  ur: {
+    'nav.home': 'ہوم',
+    'nav.ask': 'پوچھیں',
+    'nav.jobs': 'ملازمت',
+    'nav.schemes': 'اسکیمز',
+    'nav.govt': 'حکومت',
+    'nav.profile': 'پروفائل',
+    'home.greeting': 'آج میں کیسے مدد کر سکتا ہوں؟ 🙏',
+    'home.askVoice': 'آواز سے پوچھیں',
+    'lang.ur': 'اردو',
+    'lang.en': 'English',
+    'lang.hi': 'हिंदी'
   }
 };
 
@@ -134,7 +308,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
 
   useEffect(() => {
     const savedLanguage = localStorage.getItem('nava-language') as Language;
-    if (savedLanguage && (savedLanguage === 'hi' || savedLanguage === 'en')) {
+    if (savedLanguage && Object.keys(translations).includes(savedLanguage)) {
       setLanguage(savedLanguage);
     }
   }, []);
@@ -145,7 +319,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   };
 
   const t = (key: string): string => {
-    return translations[language][key as keyof typeof translations[typeof language]] || key;
+    const langTranslations = translations[language] || translations.hi;
+    return langTranslations[key as keyof typeof langTranslations] || translations.en[key as keyof typeof translations.en] || key;
   };
 
   return (

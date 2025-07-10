@@ -3,16 +3,16 @@ import { Bell, User, Settings, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useAuth } from "@/contexts/AuthContext";
 import { SettingsDialog } from "./SettingsDialog";
 import { useLocation } from "react-router-dom";
 
 export const Header: React.FC = () => {
   const { language, t } = useLanguage();
+  const { user: authUser, signOut } = useAuth();
   const location = useLocation();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [settingsTab, setSettingsTab] = useState<'notifications' | 'language' | 'privacy' | 'help'>('notifications');
-  
-  const user = { name: "आदित्य", nameEn: "Aditya", language: "Hindi" };
 
   const openSettings = (tab: 'notifications' | 'language' | 'privacy' | 'help' = 'notifications') => {
     setSettingsTab(tab);
@@ -20,10 +20,11 @@ export const Header: React.FC = () => {
   };
 
   const getGreeting = () => {
+    const name = authUser?.user_metadata?.full_name || authUser?.email || 'User';
     if (language === 'hi') {
-      return `👋 नमस्ते ${user.name}!`;
+      return `👋 नमस्ते ${name}!`;
     } else {
-      return `👋 Hello ${user.nameEn}!`;
+      return `👋 Hello ${name}!`;
     }
   };
 
